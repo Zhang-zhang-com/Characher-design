@@ -37,3 +37,13 @@ for(const [action,site,pose] of [['拆解废品','工坊','take-apart'],['整理
  assert.equal(f(800,{x:3,action:'未知'}),'idle')
 }
 console.log('Chinese patrol, pickup, dog, station and departure OK')
+
+const v=map.create(),state={x:1,y:4,site:'工作台',arrived:true,action:'组装第三只手'}
+v.select(state,0)
+assert.equal(v.select(state,200).pose,'third')
+assert.equal(v.select({...state,inTransit:true},210).pose,'walk')
+assert.equal(v.select({...state,x:2},220).pose,'walk')
+assert.equal(v.select({...state,action:'拆解提灯',x:2},410).pose,'take-apart')
+assert.equal(v.select({...state,x:2,action:'开摊售卖',site:'road'},420).pose,'idle')
+
+assert.equal(v.select({...state,x:2,action:'开摊售卖',site:'road'},620).pose,'idle')

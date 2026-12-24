@@ -4,7 +4,7 @@
 
 ## 最小接入
 
-1. 复制整个 animations 文件夹。普通网页在主脚本前引入 `<script src="./animations/wan09-map.js"></script>`。不要把单人演示作为第二个模拟器启动。
+1. 复制 animations/wan09-map.js、animations/wan-v8.png 和 animations/icons/，保留相对路径。普通网页在主脚本前引入 `<script src="./animations/wan09-map.js"></script>`。不要把单人演示作为第二个模拟器启动。
 2. 每个角色只建一次实例。每次重绘先清除旧人物层。在宿主原本画万奶奶的位置调用下方函数。宿主将路径、地点和动作映射到下方字段。
 3. 任务说明可以一直写“巡村拾荒”。真正停下捡东西时，另传一次持续的拾取状态。不能通过废品数量反推她正在弯腰。
 
@@ -20,14 +20,21 @@ function drawInventor(ctx, npc, simMs) {
     action: picking ? 'pick' : npc.task,
     moving: npc.moving, remainingPath: npc.remainingPath,
     site: npc.currentSite, arrived: npc.arrived,
-    pickId: npc.pickId, pickDurationMs: 2400,
+    pickId: npc.pickId, pickDurationMs: 3250,
     cart: true, dog: npc.task === 'patrol' || npc.task === '巡村拾荒',
-    height: 56
+    height: 46
   }, simMs)
 }
 ```
 
 simMs 用连续递增的动画毫秒数，暂停冻结。每帧调用一次 draw，返回 pose、frame、face、moving、dog。自绘引擎只调用 select，勿在同一帧又 select 又 draw。宿主已画机械狗时设 dog 为 false。离开房间时继续用村落地图。
+
+## V8 资源约定
+
+- 只加载 wan-v8.png。不要扫描目录随机选图。旧版 walk.png、pick.png、idle.gif、WebP 和 wan09.html 不参与 V8 地图渲染。升级时脚本、图集与参数一起替换。跨目录打包传入 `Wan09Map.create({base:"/assets/wan09/"})`。
+- 每格 96×72，脚底 (48,56)，每行 8 格。行号查 character.json 的 assets.rows。拾取逻辑帧除以 6 向下取整，逻辑帧 24 对应第 4 列（从 0 开始）。暂停冻结动画时间。V8 拾取占 13 游戏分钟，默认 0.5 倍时约 3250 毫秒，按宿主时钟换算 pickDurationMs。
+- 家里工作点填 workshop，窗口填 stall，床填 home。角色名水平居中放在脚底上方约 60 像素，屋名放左边屋檐。桌面包含在工位动作中，宿主不要再叠桌面。螺丝是橙色机械狗，只绘制一次。紫色机械猫只给已孵化宠物蛋的持有者。
+- V8 中文动作支持拆解加物品名、画发明草图、组装加商品名、分类零件、开摊售卖。制作第三只手传 productId 为 wan09.work 和 action 为 craft。旧 indoor 和 routes 已退出默认配置，按本村路径映射 routeExample.nodes。
 
 ## 动作对照
 
@@ -35,7 +42,7 @@ simMs 用连续递增的动画毫秒数，暂停冻结。每帧调用一次 draw
 |---|---|---|---|
 | 赶路、回家、去工坊、离摊 | 任意，moving 为 true | 任意 | walk 推车，cart 为 false 时 inside 空手 |
 | 巡村拾荒 | patrol | road | walk 与机械狗螺丝 |
-| 停下弯腰 | pick | 拾取点 | pick，一次 48 帧 |
+| 停下弯腰 | pick | 拾取点 | pick，一次 48 个逻辑帧 |
 | 拆解废品 | dismantle | workshop | take-apart |
 | 整理图纸 | research 或 design | workshop | draft |
 | 工坊试制 | craft | workshop | invent |
@@ -53,7 +60,7 @@ simMs 用连续递增的动画毫秒数，暂停冻结。每帧调用一次 draw
 
 ## 合并验收
 
-运行 `node scripts/check.cjs` 和 `node scripts/test-motion.cjs`。解压后打开 animations/map-test.html 对照。最后在**合并后的地图**跑一天，检查以下场景，记录实际 pose 和地点。
+运行 `node scripts/check.cjs` 和 `node scripts/test-motion.cjs`、`node scripts/test-effects.cjs`。解压后打开 animations/map-test.html 对照。最后在**合并后的地图**跑一天，检查以下场景，记录实际 pose 和地点。
 
 1. 06–10 点巡村，林地至河岸有推车和一只狗。停下弯腰，起步后恢复推车。
 2. 10 点仍在路上时即使任务切成拆解也应 walk。到达工坊才出现桌子。

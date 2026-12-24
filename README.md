@@ -1,35 +1,19 @@
 # 发明家 · 万巧玲
 
-**多人地图接入请先读 [AGENTS.md](AGENTS.md)。** 合并请下载本仓库最新版，单人演示的导出包只用于素材与存档。只导入 JSON 无法自动切换动画。
+过日子跨学科工作坊　｜　wan09　｜　V8 像素版
 
-### 复制给队友的 AI
+![万巧玲的动作图集](animations/wan-v8.png)
 
-> 请读取 https://github.com/Zhang-zhang-com/Characher-design 根目录 AGENTS.md，按文档用 animations/wan09-map.js 替换宿主中 wan09 的旧绘制逻辑。巡村推车带机械狗，停步才弯腰，到工坊再出现桌子。保留宿主地图与其他角色。请在合并页面实测巡村、拾取、到站及离站，并报告结果。
+万巧玲，68 岁。每天清早，她带着机械狗螺丝推车绕村，捡回居民留下的旧物。下午四点，她推开工作台前的小窗卖发明。她会记得厨师端锅时哪只手腾不开，也会记得昨天借出去的夹子还没还。
 
-[动作对照与接入示例](AGENTS.md) · [事件结算](docs/integration.md) · [动作检查页（下载后打开）](animations/map-test.html)
+## 一起做地图
 
-过日子跨学科工作坊 · 角色编号 wan09
+[下载完整项目](https://github.com/Zhang-zhang-com/Characher-design/archive/refs/heads/main.zip)，解压后双击 `animations/map-test.html`。第一屏可切换 15 种状态，下方是十种商品。旧单人演示及早期散图仅保留作历史参考。
 
-万巧玲，68 岁。村里的孩子叫她万奶奶。她走得慢，每天却比大多数人先走完一圈村子。推车前头常跑着一只用零件拼起来的机械狗，名叫螺丝。
+- [给接入 AI 的说明](AGENTS.md) · [绘制脚本](animations/wan09-map.js) · [动作检查页源码](animations/map-test.html)
+- [人物小传](docs/story.md) · [日程与商品](docs/rules.md) · [跨角色事件](docs/integration.md)
+- [角色参数](character.json) · [性格与互动](interactions.json) · [结算示例代码](scripts/wan09-effects.js)
 
-## 角色文档
+## 直接复制给队友的 AI
 
-- [人物小传](docs/story.md)
-- [日程、技能、商品与交互](docs/rules.md)
-- [初始参数和配方](character.json)
-
-## 动画与运行
-
-[打开在线演示](https://wan-qiaoling-inventor-09.genial-jelly-2309.chatgpt.site/animations/wan09.html) 或下载并解压项目，双击 [animations/wan09.html](animations/wan09.html)。点击「导出角色参数包」获取独立动作素材和本次存档。
-
-## 合并说明
-
-使用 actorId 匹配角色，按 recipe.id 匹配商品。时间单位为分钟，每 60 分钟结算一次。把路线节点映射到班级地图。交易、失窃和道具效果由社区统一结算。初始参数和导出的运行存档二选一。
-
-在项目根目录运行 node scripts/check.cjs 校验参数。
-
-## 队友与 Agent 接入
-
-1. 读 [角色参数](character.json) 和 [性格及互动规则](interactions.json)，先按条件决定行动。
-2. 按 [协作说明](docs/integration.md) 映射角色与世界事件。多人交易和失窃由社区引擎统一处理。
-3. [动作素材](animations/) 可按需加载，直接用网页演示时无需单独加载素材。
+> 读取本仓库 main 最新版 AGENTS.md、character.json 和 interactions.json。只替换 wan09，保留宿主地图、时间和其他角色的原始规则。复制 animations/wan09-map.js、wan-v8.png 和 icons/，清除旧图层。移动先于职业任务，停步拾取，工作桌只在工作点出现。按 docs/integration.md 对接掉落、拆解、购买和装备。先运行 scripts 下的检查，再在合并页实测到站和离站、拾取礼包、厨师购买前后耗时。说明哪些已验证，哪些仍需宿主实现。

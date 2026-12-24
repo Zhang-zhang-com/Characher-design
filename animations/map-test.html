@@ -1,25 +1,22 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>万巧玲 · 地图动作检查</title>
-<style>body{margin:6vh auto;width:min(94%,880px);background:#172c29;color:#fff4d4;font:16px/1.6 system-ui}canvas{width:100%;border-radius:14px;background:#acd079}button{margin:6px;padding:8px 14px;border:none;border-radius:7px;background:#ffe3a5;color:#362716}strong{color:#fbd36c}</style>
-<h2>万巧玲　/　地图动作检查</h2><p>巡村拾取 → 回工坊拆解 → 组装发明 → 去摊位卖货 → 离开摊位</p>
-<canvas width="880" height="340"></canvas><p><strong id="status"></strong>　<button id="stop">暂停</button><button id="next">下一段</button></p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万巧玲 · 动作检查</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:26px 4%;max-width:1040px;background:#142b29;color:#fff6dc;font:15px/1.6 system-ui}h1{margin:0;font-size:26px}small{color:#ffce76}canvas{width:100%;image-rendering:pixelated;border-radius:10px}nav,section{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}button,article{background:#23453e;border:1px solid #436159;border-radius:7px;color:inherit;font:inherit;padding:6px 11px}button{cursor:pointer}button.on{color:#252422;background:#ffcd74}article{flex:1 1 155px}svg{width:34px;display:block}p{color:#c8e1ce}</style>
+<small>WAN09　/　V8</small><h1>万巧玲 · 发明家</h1><p>从巡村到收摊，点选动作检查人物和道具。此页只演示动画，不结算库存。</p>
+<canvas width="480" height="112"></canvas><div id="label">加载图集…</div><nav></nav>
+<h2>发明货架</h2><section><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#ef9d6c" d="M3 15L8 6H13L15 13L27 18V23H3Z M4 20H26 M13 12L10 15 M17 14L14 17"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>偷懒鞋垫</b>　8 币<br><small>普通 · 60 分钟</small><br>机械 4 · 稀有 0<p>步速 ×1.2，5 天</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#a7dcca" d="M2 11L30 8V21L2 24Z M10 9H22V23H10Z M16 19V12L13 15 M16 12L19 15"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>反重力腰带</b>　18 币<br><small>高级 · 120 分钟</small><br>机械 7 · 稀有 1<p>搬运消耗 ×0.7，8 天</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#c3a6da" d="M5 5H27V23L16 29L5 23Z M5 6L16 15L27 6 M16 16V24 M12 20H20"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>折叠口袋</b>　15 币<br><small>高级 · 120 分钟</small><br>机械 6 · 稀有 1<p>随身容量 +3，10 天</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#ebc767" d="M4 26L9 18L15 20L18 11L14 5L19 3L22 8L27 5L29 10L23 15L20 25L11 24L10 29Z"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>第三只手</b>　20 币<br><small>高级 · 120 分钟</small><br>机械 8 · 稀有 2<p>每批 4 份，耗时 30 → 24 分钟，完成 20 批后失效</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#f58c75" d="M3 7H26V25H3Z M3 13L8 18L12 13L16 18L20 13L24 18L27 13H3 M22 7V4H8V7"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>咬人钱包</b>　10 币<br><small>普通 · 60 分钟</small><br>机械 5 · 稀有 0<p>被盗率 ×0.7，成功防盗 3 次</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#f9df98" d="M3 12L10 5H20L24 11V22L19 27H9L3 21Z M9 14L13 10H17L19 14V19L15 22H12L9 18Z M23 16H30V25H20"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>防捣蛋胶带</b>　5 币<br><small>普通 · 60 分钟</small><br>机械 2 · 稀有 0<p>抵消一次干扰</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#96d4ed" d="M5 25L10 14L19 5L28 4L27 13L17 22Z M11 14L17 21 M17 9L23 15 M4 19L2 25 M11 26L7 30"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>氮气加速器</b>　22 币<br><small>高级 · 120 分钟</small><br>机械 10 · 稀有 2<p>鸟人飞速 ×1.5，每次 3 格，共 10 次</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#a5db77" d="M5 13V6H12V10H20V6H27V13L30 17V25H2V17Z M9 12V14 M23 12V14 M10 19L16 22L22 19"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>天气预报蛙</b>　15 币<br><small>高级 · 120 分钟</small><br>机械 6 · 稀有 1<p>预知未来 24 小时，10 天</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#ffb1c3" d="M5 12L8 4H22L26 12L22 20H18V28H13V20H9Z M11 13L16 8 M15 15L20 10"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>夸夸镜</b>　6 币<br><small>普通 · 60 分钟</small><br>机械 3 · 稀有 0<p>情绪 +5，每天一次，共 10 次</p></article><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path stroke="#182627" stroke-width="2.2" stroke-linejoin="round" fill="#c4dbdb" d="M5 17L9 8L15 3L22 7L27 17L25 25L20 28H11L6 24Z M6 17H26 M11 12V14 M20 12V14 M14 21H18V24H14Z"/><path stroke="#fffbdc" stroke-width="2" d="M9 8h4"/></svg><b>机械宠物蛋</b>　18 币<br><small>高级 · 120 分钟</small><br>机械 8 · 稀有 1<p>孵化后每天情绪 +3，持续 15 天</p></article></section>
 <script src="wan09-map.js"></script><script>
-const c=document.querySelector('canvas').getContext('2d'),a=Wan09Map.create()
-const seq=[[320,145,'巡村拾荒',2600,'巡村拾荒'],[145,145,'pick',2500,'路边拾取'],[145,450,'craft',3600,'推车回工坊'],[450,450,'拆解废品',3000,'拆解'],[450,450,'工坊试制',3200,'发明'],[450,750,'sell',3200,'去摊位'],[750,750,'摆摊营业',3300,'售卖'],[750,145,'sell',5600,'离开摊位']]
-let i=0,ms=0,t=0,prev=0,run=true
-function next(){i=(i+1)%seq.length;ms=0}
-document.querySelector('#next').onclick=next
-document.querySelector('#stop').onclick=e=>{run=!run;e.target.textContent=run?'暂停':'继续'}
-function loop(time){
- let dt=run?Math.min(time-prev,66):0;prev=time;t+=dt;ms+=dt;if(ms>=seq[i][3])next()
- let [from,to,action,dur,name]=seq[i],x=from+(to-from)*ms/dur
- c.clearRect(0,0,880,340);c.fillStyle='#f6d795';c.fillRect(0,240,880,65)
- c.textAlign='center';c.font='bold 19px sans-serif'
- for(let [cx,label] of [[145,'回收点'],[450,'工坊'],[750,'发明摊']]){
- c.fillStyle='#355549';c.fillRect(cx-61,31,122,42);c.fillStyle='#fff4d4';c.fillText(label,cx,59)}
- let state=a.draw(c,{x,y:274,action,arrived:from===to,site:x===450?'workshop':x===750?'stall':'road',height:110},t)
- document.querySelector('#status').textContent=name+' · '+state.pose+' · '+state.frame
- requestAnimationFrame(loop)}
-a.preload(Object.keys(Wan09Map.poses)).then(()=>requestAnimationFrame(loop)).catch(()=>document.querySelector('#status').textContent='请解压整个项目并保留 animations 目录')
+const tests=['推车巡村','弯腰拾取','回工坊途中','拆解提灯','分类零件','画发明草图','组装第三只手','组装机械宠物蛋','开摊售卖','去食堂买早饭','买早餐','吃饭','睡觉','离摊','待机']
+const sites=['road','road','workshop','workshop','storage','workshop','workshop','workshop','stall','road','cafe','cafe','home','stall','road']
+const c=document.querySelector('canvas').getContext('2d'),out=document.querySelector('#label')
+let n,avatar,start
+function choose(i){n=i;avatar=Wan09Map.create();start=performance.now();document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+tests.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>choose(i);document.querySelector('nav').append(b)})
+function frame(t){
+ const dt=t-start,moving=[0,2,9,13].includes(n),x=moving?70+340*((dt%8000)/8000):240
+ c.fillStyle='#a5c57a';c.fillRect(0,0,480,112);c.fillStyle='#e5c591';c.fillRect(0,68,480,35)
+ for(let j=0;j<18;j++){c.fillStyle='#93b768';c.fillRect(9+27*j,47+(j%3)*4,4,3)}
+ let a=avatar.draw(c,{x,y:84,action:n===2?'拆解废品':n===13?'开摊售卖':tests[n],site:sites[n],moving,arrived:!moving,pickId:Math.floor(dt/3000),dog:n<3},dt)
+ out.textContent=tests[n]+'　·　'+a.pose+'　·　'+(moving?'移动中':'已停步')
+ requestAnimationFrame(frame)
+}
+choose(0);avatar.preload().then(()=>requestAnimationFrame(frame)).catch(()=>out.textContent='请一起下载 wan-v8.png 与 wan09-map.js')
 </script></html>
-

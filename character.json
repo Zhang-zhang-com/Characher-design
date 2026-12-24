@@ -1,12 +1,12 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": "1.3",
   "actorId": "wan09",
   "name": "万巧玲",
   "role": "发明家",
   "timeUnit": "minute",
   "settleEvery": 60,
   "initial": {
-    "energy": 80,
+    "energy": 77,
     "health": 80,
     "mood": 75,
     "satiety": 70,
@@ -17,7 +17,19 @@
     "rare": 50,
     "food": 6,
     "medicine": 3,
-    "cartDurability": 100
+    "cartDurability": 100,
+    "stock": {
+      "wan09.speed": 1,
+      "wan09.carry": 1,
+      "wan09.pocket": 1,
+      "wan09.work": 1,
+      "wan09.theft": 1,
+      "wan09.shield": 1,
+      "wan09.flight": 1,
+      "wan09.weather": 1,
+      "wan09.mirror": 1,
+      "wan09.pet": 1
+    }
   },
   "limits": {
     "mechanical": 500,
@@ -36,10 +48,6 @@
     [
       0,
       "sleep"
-    ],
-    [
-      5,
-      "breakfast"
     ],
     [
       6,
@@ -71,6 +79,10 @@
     ],
     [
       19,
+      "design"
+    ],
+    [
+      20,
       "craft"
     ],
     [
@@ -85,61 +97,70 @@
   "routeExample": {
     "nodes": [
       "home",
-      "recycle",
-      "west",
-      "kitchen",
-      "plaza",
+      "cafe",
+      "park",
+      "tent",
+      "clinic",
+      "truck",
+      "trail",
+      "dock",
+      "pasture",
       "shop",
-      "repair",
-      "farm",
       "home"
     ],
-    "segmentCells": [
-      6,
-      6,
-      6,
-      6,
-      6,
-      6,
-      6,
-      6
-    ],
-    "baseCellsPerMinute": 0.4,
     "speedFactor": 0.75,
     "fullFactor": 0.6,
-    "pickupMinutes": 3,
-    "scan": 3,
-    "reach": 1,
-    "continueWhenFull": true
+    "pickupMinutes": 13,
+    "continueWhenFull": false
   },
   "scrap": [
     {
       "id": "household",
       "probability": 0.6,
       "mechanical": 1,
-      "rare": 0
+      "rare": 0,
+      "items": [
+        "螺丝刀",
+        "小刀",
+        "清洁道具",
+        "提灯",
+        "卷尺"
+      ]
     },
     {
       "id": "appliance",
       "probability": 0.25,
       "mechanical": 2,
-      "rare": 0
+      "rare": 0,
+      "items": [
+        "钓鱼竿"
+      ]
     },
     {
       "id": "machine",
       "probability": 0.05,
       "mechanical": 4,
-      "rare": 0
+      "rare": 0,
+      "items": [
+        "遥控器",
+        "手推车"
+      ]
     },
     {
       "id": "tech",
       "probability": 0.1,
       "mechanical": 5,
-      "rare": 1
+      "rare": 1,
+      "items": [
+        "无人机",
+        "充电设备",
+        "行李箱"
+      ]
     }
   ],
   "eventGift": {
-    "mechanical": 5,
+    "name": "捣蛋鬼礼包",
+    "mechanical": 10,
     "rare": 2
   },
   "skills": [
@@ -183,7 +204,9 @@
       "durationMinutes": 60,
       "price": 8,
       "minXp": 0,
-      "effect": "步速 ×1.2，5 天"
+      "effect": "步速 ×1.2，5 天",
+      "icon": "animations/icons/wan09.speed.svg",
+      "grade": "普通"
     },
     {
       "id": "wan09.carry",
@@ -193,7 +216,9 @@
       "durationMinutes": 120,
       "price": 18,
       "minXp": 25,
-      "effect": "搬运消耗 ×0.7，8 天"
+      "effect": "搬运消耗 ×0.7，8 天",
+      "icon": "animations/icons/wan09.carry.svg",
+      "grade": "高级"
     },
     {
       "id": "wan09.pocket",
@@ -203,7 +228,9 @@
       "durationMinutes": 120,
       "price": 15,
       "minXp": 10,
-      "effect": "随身容量 +3，10 天"
+      "effect": "随身容量 +3，10 天",
+      "icon": "animations/icons/wan09.pocket.svg",
+      "grade": "高级"
     },
     {
       "id": "wan09.work",
@@ -213,7 +240,21 @@
       "durationMinutes": 120,
       "price": 20,
       "minXp": 45,
-      "effect": "效率 ×1.25，20 工作步"
+      "effect": "每批 4 份，耗时 30 → 24 分钟，完成 20 批后失效",
+      "cooking": {
+        "normal": 30,
+        "multiplier": 1.25,
+        "portions": 4,
+        "uses": 20,
+        "hours": [
+          9,
+          11,
+          16,
+          18
+        ]
+      },
+      "icon": "animations/icons/wan09.work.svg",
+      "grade": "高级"
     },
     {
       "id": "wan09.theft",
@@ -223,7 +264,9 @@
       "durationMinutes": 60,
       "price": 10,
       "minXp": 10,
-      "effect": "被盗率 ×0.7，成功防盗 3 次"
+      "effect": "被盗率 ×0.7，成功防盗 3 次",
+      "icon": "animations/icons/wan09.theft.svg",
+      "grade": "普通"
     },
     {
       "id": "wan09.shield",
@@ -233,7 +276,9 @@
       "durationMinutes": 60,
       "price": 5,
       "minXp": 0,
-      "effect": "抵消一次干扰"
+      "effect": "抵消一次干扰",
+      "icon": "animations/icons/wan09.shield.svg",
+      "grade": "普通"
     },
     {
       "id": "wan09.flight",
@@ -243,7 +288,9 @@
       "durationMinutes": 120,
       "price": 22,
       "minXp": 70,
-      "effect": "鸟人飞速 ×1.5，每次 3 格，共 10 次"
+      "effect": "鸟人飞速 ×1.5，每次 3 格，共 10 次",
+      "icon": "animations/icons/wan09.flight.svg",
+      "grade": "高级"
     },
     {
       "id": "wan09.weather",
@@ -253,7 +300,9 @@
       "durationMinutes": 120,
       "price": 15,
       "minXp": 25,
-      "effect": "预知未来 24 小时，10 天"
+      "effect": "预知未来 24 小时，10 天",
+      "icon": "animations/icons/wan09.weather.svg",
+      "grade": "高级"
     },
     {
       "id": "wan09.mirror",
@@ -263,7 +312,9 @@
       "durationMinutes": 60,
       "price": 6,
       "minXp": 0,
-      "effect": "情绪 +5，每天一次，共 10 次"
+      "effect": "情绪 +5，每天一次，共 10 次",
+      "icon": "animations/icons/wan09.mirror.svg",
+      "grade": "普通"
     },
     {
       "id": "wan09.pet",
@@ -273,148 +324,43 @@
       "durationMinutes": 120,
       "price": 18,
       "minXp": 45,
-      "effect": "孵化后每天情绪 +3，持续 15 天"
+      "effect": "孵化后每天情绪 +3，持续 15 天",
+      "icon": "animations/icons/wan09.pet.svg",
+      "grade": "高级"
     }
   ],
   "assets": {
-    "walk": "walk.png",
-    "pickup": "pick.png",
-    "idle": "idle.gif",
-    "ready": "ready.gif",
-    "frameWidth": 192,
-    "frameHeight": 216,
-    "columns": 8,
-    "walkFrames": 32,
-    "pickFrames": 48,
-    "contactFrame": 24,
-    "indexBase": 0,
+    "sheet": "wan-v8.png",
+    "frameWidth": 96,
+    "frameHeight": 72,
     "anchor": [
-      96,
-      206
-    ]
-  },
-  "notes": "地图接入优先使用 mapAnimation.entry。拾取按零基第 24 帧触地。多人结算由宿主负责。",
-  "routes": {
-    "names": [
-      "万奶奶工坊",
-      "回收场",
-      "西村民居",
-      "小餐馆",
-      "中心广场",
-      "杂货铺",
-      "机械维修站",
-      "农田",
-      "万奶奶工坊"
+      48,
+      56
     ],
-    "legs": [
-      [
-        [
-          174,
-          315
-        ],
-        [
-          174,
-          196
-        ],
-        [
-          213,
-          157
-        ]
-      ],
-      [
-        [
-          213,
-          157
-        ],
-        [
-          392,
-          157
-        ]
-      ],
-      [
-        [
-          392,
-          157
-        ],
-        [
-          640,
-          157
-        ]
-      ],
-      [
-        [
-          640,
-          157
-        ],
-        [
-          776,
-          157
-        ],
-        [
-          821,
-          202
-        ],
-        [
-          821,
-          294
-        ]
-      ],
-      [
-        [
-          821,
-          294
-        ],
-        [
-          821,
-          425
-        ],
-        [
-          781,
-          465
-        ]
-      ],
-      [
-        [
-          781,
-          465
-        ],
-        [
-          528,
-          465
-        ]
-      ],
-      [
-        [
-          528,
-          465
-        ],
-        [
-          272,
-          465
-        ]
-      ],
-      [
-        [
-          272,
-          465
-        ],
-        [
-          208,
-          465
-        ],
-        [
-          174,
-          431
-        ],
-        [
-          174,
-          315
-        ]
-      ]
+    "columns": 8,
+    "rows": [
+      "idle",
+      "walk",
+      "pick",
+      "inside",
+      "invent",
+      "draft",
+      "sell",
+      "take-apart",
+      "store",
+      "eat",
+      "sleep",
+      "buy",
+      "pup",
+      "third",
+      "salvage",
+      "pet"
     ],
-    "width": 960,
-    "height": 610
+    "indexBase": 0,
+    "pickLogicalFrames": 48,
+    "contactFrame": 24
   },
+  "notes": "V8 社区版。06 点出发先买早餐。拾取只入推车，回家拆解才加零件。稀有配方为高级。宿主统一结算，示例播放倍率 0.5 不改变角色速度。",
   "hourly": {
     "satiety": -3,
     "collect": -6,
@@ -430,259 +376,29 @@
     "advancedDays": 3
   },
   "unlockRandomXp": 100,
-  "indoor": {
-    "agenda": [
-      [
-        0,
-        "sleep",
-        "sleep",
-        "熟睡中"
-      ],
-      [
-        300,
-        "door",
-        "exit",
-        "出门买早餐"
-      ],
-      [
-        318,
-        "cafe",
-        "buy",
-        "早餐店 · 买早餐"
-      ],
-      [
-        330,
-        "cafe",
-        "eat",
-        "早餐店 · 吃早饭"
-      ],
-      [
-        345,
-        "door",
-        "back",
-        "带螺丝回家取车"
-      ],
-      [
-        360,
-        "road",
-        "village",
-        "巡村拾荒"
-      ],
-      [
-        600,
-        "table",
-        "take-apart",
-        "卸下废电器外壳"
-      ],
-      [
-        660,
-        "table",
-        "salvage",
-        "拆取机械零件"
-      ],
-      [
-        696,
-        "store",
-        "store",
-        "零件分类入库"
-      ],
-      [
-        720,
-        "eat",
-        "eat",
-        "吃午饭"
-      ],
-      [
-        750,
-        "pet",
-        "pat",
-        "摸摸螺丝"
-      ],
-      [
-        780,
-        "table",
-        "draft",
-        "绘制发明草图"
-      ],
-      [
-        840,
-        "table",
-        "invent",
-        "组装发明"
-      ],
-      [
-        960,
-        "sell",
-        "sell",
-        "摆摊售卖"
-      ],
-      [
-        1000,
-        "sell",
-        "stand",
-        "在摊位等客人"
-      ],
-      [
-        1080,
-        "eat",
-        "eat",
-        "吃晚饭"
-      ],
-      [
-        1110,
-        "pet",
-        "boogie",
-        "和螺丝听收音机"
-      ],
-      [
-        1140,
-        "table",
-        "invent",
-        "试做新发明"
-      ],
-      [
-        1260,
-        "table",
-        "draft",
-        "记录今日灵感"
-      ],
-      [
-        1310,
-        "sleep",
-        "sleep",
-        "准备睡觉"
-      ],
-      [
-        1320,
-        "sleep",
-        "sleep",
-        "熟睡中"
-      ]
-    ],
-    "areas": {
-      "door": [
-        456,
-        574
-      ],
-      "sleep": [
-        151,
-        391
-      ],
-      "table": [
-        441,
-        337
-      ],
-      "store": [
-        784,
-        353
-      ],
-      "sell": [
-        778,
-        564
-      ],
-      "pet": [
-        403,
-        511
-      ],
-      "eat": [
-        389,
-        547
-      ]
-    },
-    "frames": {
-      "pup": [
-        32,
-        168,
-        112
-      ],
-      "invent": [
-        48,
-        288,
-        240
-      ],
-      "salvage": [
-        48,
-        288,
-        240
-      ],
-      "sleep": [
-        48,
-        288,
-        240
-      ],
-      "store": [
-        48,
-        288,
-        240
-      ],
-      "sell": [
-        48,
-        288,
-        240
-      ],
-      "pat": [
-        48,
-        288,
-        192
-      ],
-      "boogie": [
-        48,
-        240,
-        160
-      ],
-      "scrap-yard": [
-        84,
-        336,
-        224
-      ],
-      "take-apart": [
-        72,
-        288,
-        192
-      ],
-      "inside": [
-        32,
-        160,
-        180
-      ],
-      "eat": [
-        40,
-        288,
-        240
-      ],
-      "buy": [
-        40,
-        288,
-        240
-      ],
-      "draft": [
-        40,
-        288,
-        240
-      ]
-    },
-    "breakfast": {
-      "price": 5,
-      "time": "05:25"
-    },
-    "companion": {
-      "name": "螺丝",
-      "assistStation": "recycle",
-      "countedInCart": true
-    }
-  },
   "mapAnimation": {
     "entry": "animations/wan09-map.js",
     "agentGuide": "AGENTS.md",
     "renderMethod": "Wan09Map.create().draw",
     "reuseInstance": true,
-    "patrol": {"task":"patrol","moving":true,"cart":true,"dog":true},
-    "pickupStop": {"task":"patrol","action":"pick","moving":false,"arrived":true,"dog":true},
+    "patrol": {
+      "task": "patrol",
+      "moving": true,
+      "cart": true,
+      "dog": true
+    },
+    "pickupStop": {
+      "task": "patrol",
+      "action": "pick",
+      "moving": false,
+      "arrived": true,
+      "dog": true
+    },
     "assetDirectory": "animations/",
-    "default": "idle.gif",
-    "moving": "walk.png",
-    "walkingWithoutCart": "inside.webp",
-    "pickup": "pick.png",
+    "default": "idle",
+    "moving": "walk",
+    "walkingWithoutCart": "inside",
+    "pickup": "pick",
     "priority": [
       "worldPositionChangedOrMoving",
       "pickupWhenStopped",
@@ -718,9 +434,54 @@
       ],
       "buy": [
         "cafe"
+      ],
+      "third": [
+        "workshop"
       ]
     },
     "settleMs": 150,
-    "warning": "移动中只允许 walk 或 inside。indoor.frames 是原地动作素材的尺寸表，不是地图移动动作列表。"
+    "warning": "按 assets.rows 定位图集行。移动优先，家具仅随到站工作姿势显示。"
+  },
+  "visualVersion": "V8",
+  "age": 68,
+  "nickname": "万奶奶",
+  "dropRules": {
+    "source": "residentActivity",
+    "chancePerActiveHour": 0.55,
+    "groupWeights": [
+      60,
+      25,
+      5,
+      10
+    ],
+    "activeItems": [
+      [
+        "清洁道具",
+        "提灯",
+        "小刀"
+      ],
+      [
+        "钓鱼竿"
+      ],
+      [
+        "手推车"
+      ],
+      [
+        "行李箱"
+      ]
+    ],
+    "firstGift": true,
+    "giftDays": [
+      3,
+      5
+    ],
+    "cartLimit": 12,
+    "perHour": 4
+  },
+  "companion": {
+    "name": "螺丝",
+    "pose": "pup",
+    "owner": "wan09",
+    "sharedCart": true
   }
 }
