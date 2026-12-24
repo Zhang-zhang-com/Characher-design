@@ -1,3 +1,32 @@
+# 地图动作接入 · 先判断位移，再判断职业动作
+
+保留 animations 文件夹。普通网页在主脚本前加载下面的脚本，实例只建一次。每帧清空上一帧人物图层，替换原来的万奶奶绘制调用，不要叠加旧贴图。若宿主已绘制机械狗，保持 dog 为 false。
+
+```html
+<script src="./animations/wan09-map.js"></script>
+<script>
+const granny = Wan09Map.create()
+granny.preload()
+// 由宿主在渲染循环调用。simMs 是暂停时停止增长的模拟毫秒数。
+function drawWan(ctx, actor, simMs) {
+  return granny.draw(ctx, {
+    x: actor.x, y: actor.y, // 当前插值后的世界脚底坐标，不能用目标点
+    screenX: actor.screenX, screenY: actor.screenY, // 可选的屏幕坐标
+    moving: actor.moving, path: actor.remainingPath,
+    cart: actor.hasCart !== false, dog: false,
+    action: actor.action, site: actor.currentSite, arrived: actor.arrived,
+    height: 56
+  }, simMs)
+}
+</script>
+```
+
+- 位移、moving 或剩余路径任一成立，立即切到走路。即使任务仍为 sell、craft 也要走路。不要把完整历史路线当剩余路径。
+- 停步拾取传 pick，原地播放一次。走开立即中止。机械狗可用 dog: true 跟随。
+- 到站必须传 arrived: true，且脚底坐标稳定 150 毫秒。site 是实际所在位置。workshop 对应 craft、research、dismantle，stall 对应 sell，home 对应 sleep，cafe 对应 buy。离开立即清除 arrived。无有效地点时显示无桌待机。
+- 如果引擎自己处理贴图，改用 granny.select(actor,simMs) 读取 pose、frame 和 face，按 Wan09Map.poses 的文件、帧数、宽和高切图，每行 8 帧。idle.gif 用整图。不要将整组工作台挂在人物父节点上。
+- 测试命令为 node scripts/test-motion.cjs。检查页刻意在去摊位和离开时保留 sell 任务，用来复现错误的动作优先级。
+
 # 角色协作与事件
 
 先读 character.json 和 interactions.json，再按需加载动画。actorId 固定为 wan09。其他角色用职业名映射到各自的 ID，勿把名字当唯一编号。

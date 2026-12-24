@@ -1,3 +1,5 @@
+> **合并地图请先看这里**　使用 [wan09-map.js](animations/wan09-map.js) 接管人物绘制，替换原来的角色贴图逻辑。行走只用 walk.png（推车）或 inside.webp（空手）。工作图包含桌子，不能随角色移动。详见 [调用示例](docs/integration.md)。下载并解压后打开 [动作检查页](animations/map-test.html)。
+
 # 发明家 · 万巧玲
 
 过日子跨学科工作坊 · 角色编号 wan09

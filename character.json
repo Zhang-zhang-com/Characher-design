@@ -293,7 +293,7 @@
       206
     ]
   },
-  "notes": "参数草案。地图为示例，技能和效果说明需由逻辑模块实现，触地帧待校准。",
+  "notes": "地图接入优先使用 mapAnimation.entry。拾取按零基第 24 帧触地。多人结算由宿主负责。",
   "routes": {
     "names": [
       "万奶奶工坊",
@@ -670,5 +670,52 @@
       "assistStation": "recycle",
       "countedInCart": true
     }
+  },
+  "mapAnimation": {
+    "entry": "animations/wan09-map.js",
+    "assetDirectory": "animations/",
+    "default": "idle.gif",
+    "moving": "walk.png",
+    "walkingWithoutCart": "inside.webp",
+    "pickup": "pick.png",
+    "priority": [
+      "worldPositionChangedOrMoving",
+      "pickupWhenStopped",
+      "arrivedAtMatchingStation",
+      "idle"
+    ],
+    "stationOnly": {
+      "invent": [
+        "workshop"
+      ],
+      "draft": [
+        "workshop"
+      ],
+      "take-apart": [
+        "workshop"
+      ],
+      "salvage": [
+        "workshop"
+      ],
+      "store": [
+        "workshop",
+        "storage"
+      ],
+      "sell": [
+        "stall"
+      ],
+      "eat": [
+        "cafe",
+        "home"
+      ],
+      "sleep": [
+        "home"
+      ],
+      "buy": [
+        "cafe"
+      ]
+    },
+    "settleMs": 150,
+    "warning": "移动中只允许 walk 或 inside。indoor.frames 是原地动作素材的尺寸表，不是地图移动动作列表。"
   }
 }
