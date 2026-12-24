@@ -1,6 +1,12 @@
-> **合并地图请先看这里**　使用 [wan09-map.js](animations/wan09-map.js) 接管人物绘制，替换原来的角色贴图逻辑。行走只用 walk.png（推车）或 inside.webp（空手）。工作图包含桌子，不能随角色移动。详见 [调用示例](docs/integration.md)。下载并解压后打开 [动作检查页](animations/map-test.html)。
-
 # 发明家 · 万巧玲
+
+**多人地图接入请先读 [AGENTS.md](AGENTS.md)。** 合并请下载本仓库最新版，单人演示的导出包只用于素材与存档。只导入 JSON 无法自动切换动画。
+
+### 复制给队友的 AI
+
+> 请读取 https://github.com/Zhang-zhang-com/Characher-design 根目录 AGENTS.md，按文档用 animations/wan09-map.js 替换宿主中 wan09 的旧绘制逻辑。巡村推车带机械狗，停步才弯腰，到工坊再出现桌子。保留宿主地图与其他角色。请在合并页面实测巡村、拾取、到站及离站，并报告结果。
+
+[动作对照与接入示例](AGENTS.md) · [事件结算](docs/integration.md) · [动作检查页（下载后打开）](animations/map-test.html)
 
 过日子跨学科工作坊 · 角色编号 wan09
 

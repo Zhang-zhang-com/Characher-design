@@ -673,6 +673,11 @@
   },
   "mapAnimation": {
     "entry": "animations/wan09-map.js",
+    "agentGuide": "AGENTS.md",
+    "renderMethod": "Wan09Map.create().draw",
+    "reuseInstance": true,
+    "patrol": {"task":"patrol","moving":true,"cart":true,"dog":true},
+    "pickupStop": {"task":"patrol","action":"pick","moving":false,"arrived":true,"dog":true},
     "assetDirectory": "animations/",
     "default": "idle.gif",
     "moving": "walk.png",

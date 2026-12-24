@@ -5,7 +5,7 @@
 <canvas width="880" height="340"></canvas><p><strong id="status"></strong>　<button id="stop">暂停</button><button id="next">下一段</button></p>
 <script src="wan09-map.js"></script><script>
 const c=document.querySelector('canvas').getContext('2d'),a=Wan09Map.create()
-const seq=[[145,145,'pick',2500,'路边拾取'],[145,450,'craft',3600,'推车回工坊'],[450,450,'dismantle',3000,'拆解'],[450,450,'craft',3200,'发明'],[450,750,'sell',3200,'去摊位'],[750,750,'sell',3300,'售卖'],[750,145,'sell',5600,'离开摊位']]
+const seq=[[320,145,'巡村拾荒',2600,'巡村拾荒'],[145,145,'pick',2500,'路边拾取'],[145,450,'craft',3600,'推车回工坊'],[450,450,'拆解废品',3000,'拆解'],[450,450,'工坊试制',3200,'发明'],[450,750,'sell',3200,'去摊位'],[750,750,'摆摊营业',3300,'售卖'],[750,145,'sell',5600,'离开摊位']]
 let i=0,ms=0,t=0,prev=0,run=true
 function next(){i=(i+1)%seq.length;ms=0}
 document.querySelector('#next').onclick=next
@@ -17,7 +17,7 @@ function loop(time){
  c.textAlign='center';c.font='bold 19px sans-serif'
  for(let [cx,label] of [[145,'回收点'],[450,'工坊'],[750,'发明摊']]){
  c.fillStyle='#355549';c.fillRect(cx-61,31,122,42);c.fillStyle='#fff4d4';c.fillText(label,cx,59)}
- let state=a.draw(c,{x,y:274,action,arrived:from===to,site:x===450?'workshop':x===750?'stall':'road',dog:true,height:110},t)
+ let state=a.draw(c,{x,y:274,action,arrived:from===to,site:x===450?'workshop':x===750?'stall':'road',height:110},t)
  document.querySelector('#status').textContent=name+' · '+state.pose+' · '+state.frame
  requestAnimationFrame(loop)}
 a.preload(Object.keys(Wan09Map.poses)).then(()=>requestAnimationFrame(loop)).catch(()=>document.querySelector('#status').textContent='请解压整个项目并保留 animations 目录')
