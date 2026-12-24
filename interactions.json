@@ -1,0 +1,120 @@
+{
+  "actorId": "wan09",
+  "traits": [
+    "聪明",
+    "节俭",
+    "面冷心热",
+    "固执",
+    "话少",
+    "爱囤旧件",
+    "情绪稳定"
+  ],
+  "speedRatio": 0.75,
+  "priorities": [
+    "突发不适与歇业",
+    "基本生活",
+    "已承诺的订单",
+    "巡村与营业",
+    "自由试验"
+  ],
+  "rules": [
+    {
+      "role": "厨师",
+      "when": "忙着称料又腾不出手",
+      "response": "先观察操作习惯，问清夹具尺寸，再提议试用第三只手。失去味觉不会因装备恢复。",
+      "productId": "wan09.work"
+    },
+    {
+      "role": "教皇",
+      "when": "万奶奶突发不适",
+      "response": "暂停当日工作，亮歇业牌，发出胸针求助。收到响应后才结算帮助。",
+      "productId": null
+    },
+    {
+      "role": "小偷",
+      "when": "确认失窃",
+      "response": "先核对缺失数量并报失，不靠身份认定偷窃。归还时核对原事件，收回实物，保留此前的信任损失。",
+      "productId": "wan09.theft"
+    },
+    {
+      "role": "鸟人",
+      "when": "飞行时短程负重吃力",
+      "response": "先问飞行需求，提出定制。只给具备飞行能力的鸟人使用。小推车坏了请他维修。",
+      "productId": "wan09.flight"
+    },
+    {
+      "role": "牧人",
+      "when": "准备安排播种",
+      "response": "问清农田情况，提供天气预报蛙。买粮食另行结算。",
+      "productId": "wan09.weather"
+    },
+    {
+      "role": "捣蛋鬼",
+      "when": "干扰工作",
+      "response": "有胶带先抵消一次，否则暂停一小时。发现礼包后单独拾取，不重复发料。",
+      "productId": "wan09.shield"
+    },
+    {
+      "role": "杂货铺老板",
+      "when": "店里留下废包装",
+      "response": "确认主人同意再装车，顺便购买需要的日用品。",
+      "productId": null
+    },
+    {
+      "role": "执法官",
+      "when": "已登记的失物找回",
+      "response": "对照失物编号，只收实际找回的数量。",
+      "productId": null
+    },
+    {
+      "role": "规划师",
+      "when": "回收点或道路调整",
+      "response": "按慢速推车重新计算返程时间，优先保证能回到摊位。",
+      "productId": null
+    },
+    {
+      "role": "音乐剧演员",
+      "when": "演出结束有退役道具",
+      "response": "先询问哪些可以拆，记下下一场需要的道具。",
+      "productId": null
+    }
+  ],
+  "deltas": {
+    "greet": {
+      "affinity": 1,
+      "mood": 0
+    },
+    "chat": {
+      "affinity": 2,
+      "mood": 3
+    },
+    "sale": {
+      "affinity": 2,
+      "mood": 2
+    },
+    "gift": {
+      "affinity": 5,
+      "mood": 3
+    },
+    "helpReceived": {
+      "affinity": 5,
+      "mood": 5
+    },
+    "customDelivered": {
+      "affinity": 4,
+      "mood": 3
+    },
+    "overdue": {
+      "affinity": -2,
+      "mood": 0
+    },
+    "theft": {
+      "affinity": -10,
+      "mood": -10
+    },
+    "interference": {
+      "affinity": -3,
+      "mood": -5
+    }
+  }
+}

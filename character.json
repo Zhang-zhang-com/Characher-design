@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "1.2",
+  "actorId": "wan09",
+  "name": "万巧玲",
+  "role": "发明家",
+  "timeUnit": "minute",
+  "settleEvery": 60,
+  "initial": {
+    "energy": 80,
+    "health": 80,
+    "mood": 75,
+    "satiety": 70,
+    "affinity": 30,
+    "coins": 100,
+    "xp": 0,
+    "mechanical": 200,
+    "rare": 50,
+    "food": 6,
+    "medicine": 3,
+    "cartDurability": 100
+  },
+  "limits": {
+    "mechanical": 500,
+    "rare": 100,
+    "scrap": 36,
+    "products": 30,
+    "perProduct": 5,
+    "ordersDaily": 4,
+    "ordersActive": 8,
+    "craftMinutesDaily": 240,
+    "collectDaily": 12,
+    "collectHourly": 4,
+    "dismantleHourly": 6
+  },
+  "scheduleByHour": [
+    [
+      0,
+      "sleep"
+    ],
+    [
+      5,
+      "breakfast"
+    ],
+    [
+      6,
+      "patrol"
+    ],
+    [
+      10,
+      "dismantle"
+    ],
+    [
+      12,
+      "eat"
+    ],
+    [
+      13,
+      "research"
+    ],
+    [
+      14,
+      "craft"
+    ],
+    [
+      16,
+      "sell"
+    ],
+    [
+      18,
+      "eat"
+    ],
+    [
+      19,
+      "craft"
+    ],
+    [
+      21,
+      "design"
+    ],
+    [
+      22,
+      "sleep"
+    ]
+  ],
+  "routeExample": {
+    "nodes": [
+      "home",
+      "recycle",
+      "west",
+      "kitchen",
+      "plaza",
+      "shop",
+      "repair",
+      "farm",
+      "home"
+    ],
+    "segmentCells": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "baseCellsPerMinute": 0.4,
+    "speedFactor": 0.75,
+    "fullFactor": 0.6,
+    "pickupMinutes": 3,
+    "scan": 3,
+    "reach": 1,
+    "continueWhenFull": true
+  },
+  "scrap": [
+    {
+      "id": "household",
+      "probability": 0.6,
+      "mechanical": 1,
+      "rare": 0
+    },
+    {
+      "id": "appliance",
+      "probability": 0.25,
+      "mechanical": 2,
+      "rare": 0
+    },
+    {
+      "id": "machine",
+      "probability": 0.05,
+      "mechanical": 4,
+      "rare": 0
+    },
+    {
+      "id": "tech",
+      "probability": 0.1,
+      "mechanical": 5,
+      "rare": 1
+    }
+  ],
+  "eventGift": {
+    "mechanical": 5,
+    "rare": 2
+  },
+  "skills": [
+    {
+      "name": "慧眼识宝",
+      "trigger": "3 格内有多件废品",
+      "result": "圈出候选，显示选中原因，距离 ≤1 格才捡"
+    },
+    {
+      "name": "技术直觉",
+      "trigger": "初遇新型科技废品",
+      "result": "弹出预计可拆部件，仅标记一次，不提前加库存"
+    },
+    {
+      "name": "变废为宝",
+      "trigger": "回工坊拆解",
+      "result": "废品减少，机械和稀有零件分别增加"
+    },
+    {
+      "name": "即兴发明",
+      "trigger": "村民提出需求",
+      "result": "需求写入灵感簿，达到经验门槛后显示可做图纸"
+    },
+    {
+      "name": "乱中有序",
+      "trigger": "工作台取料",
+      "result": "直接锁定所需零件，找工具耗时 0 步"
+    },
+    {
+      "name": "沉迷发明",
+      "trigger": "无订单、有空档且体力 ≥50（建议值）",
+      "result": "自动试验一小时，经验 +1，吃饭、就医和睡眠优先"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "wan09.speed",
+      "name": "偷懒鞋垫",
+      "mechanical": 4,
+      "rare": 0,
+      "durationMinutes": 60,
+      "price": 8,
+      "minXp": 0,
+      "effect": "步速 ×1.2，5 天"
+    },
+    {
+      "id": "wan09.carry",
+      "name": "反重力腰带",
+      "mechanical": 7,
+      "rare": 1,
+      "durationMinutes": 120,
+      "price": 18,
+      "minXp": 25,
+      "effect": "搬运消耗 ×0.7，8 天"
+    },
+    {
+      "id": "wan09.pocket",
+      "name": "折叠口袋",
+      "mechanical": 6,
+      "rare": 1,
+      "durationMinutes": 120,
+      "price": 15,
+      "minXp": 10,
+      "effect": "随身容量 +3，10 天"
+    },
+    {
+      "id": "wan09.work",
+      "name": "第三只手",
+      "mechanical": 8,
+      "rare": 2,
+      "durationMinutes": 120,
+      "price": 20,
+      "minXp": 45,
+      "effect": "效率 ×1.25，20 工作步"
+    },
+    {
+      "id": "wan09.theft",
+      "name": "咬人钱包",
+      "mechanical": 5,
+      "rare": 0,
+      "durationMinutes": 60,
+      "price": 10,
+      "minXp": 10,
+      "effect": "被盗率 ×0.7，成功防盗 3 次"
+    },
+    {
+      "id": "wan09.shield",
+      "name": "防捣蛋胶带",
+      "mechanical": 2,
+      "rare": 0,
+      "durationMinutes": 60,
+      "price": 5,
+      "minXp": 0,
+      "effect": "抵消一次干扰"
+    },
+    {
+      "id": "wan09.flight",
+      "name": "氮气加速器",
+      "mechanical": 10,
+      "rare": 2,
+      "durationMinutes": 120,
+      "price": 22,
+      "minXp": 70,
+      "effect": "鸟人飞速 ×1.5，每次 3 格，共 10 次"
+    },
+    {
+      "id": "wan09.weather",
+      "name": "天气预报蛙",
+      "mechanical": 6,
+      "rare": 1,
+      "durationMinutes": 120,
+      "price": 15,
+      "minXp": 25,
+      "effect": "预知未来 24 小时，10 天"
+    },
+    {
+      "id": "wan09.mirror",
+      "name": "夸夸镜",
+      "mechanical": 3,
+      "rare": 0,
+      "durationMinutes": 60,
+      "price": 6,
+      "minXp": 0,
+      "effect": "情绪 +5，每天一次，共 10 次"
+    },
+    {
+      "id": "wan09.pet",
+      "name": "机械宠物蛋",
+      "mechanical": 8,
+      "rare": 1,
+      "durationMinutes": 120,
+      "price": 18,
+      "minXp": 45,
+      "effect": "孵化后每天情绪 +3，持续 15 天"
+    }
+  ],
+  "assets": {
+    "walk": "walk.png",
+    "pickup": "pick.png",
+    "idle": "idle.gif",
+    "ready": "ready.gif",
+    "frameWidth": 192,
+    "frameHeight": 216,
+    "columns": 8,
+    "walkFrames": 32,
+    "pickFrames": 48,
+    "contactFrame": 24,
+    "indexBase": 0,
+    "anchor": [
+      96,
+      206
+    ]
+  },
+  "notes": "参数草案。地图为示例，技能和效果说明需由逻辑模块实现，触地帧待校准。",
+  "routes": {
+    "names": [
+      "万奶奶工坊",
+      "回收场",
+      "西村民居",
+      "小餐馆",
+      "中心广场",
+      "杂货铺",
+      "机械维修站",
+      "农田",
+      "万奶奶工坊"
+    ],
+    "legs": [
+      [
+        [
+          174,
+          315
+        ],
+        [
+          174,
+          196
+        ],
+        [
+          213,
+          157
+        ]
+      ],
+      [
+        [
+          213,
+          157
+        ],
+        [
+          392,
+          157
+        ]
+      ],
+      [
+        [
+          392,
+          157
+        ],
+        [
+          640,
+          157
+        ]
+      ],
+      [
+        [
+          640,
+          157
+        ],
+        [
+          776,
+          157
+        ],
+        [
+          821,
+          202
+        ],
+        [
+          821,
+          294
+        ]
+      ],
+      [
+        [
+          821,
+          294
+        ],
+        [
+          821,
+          425
+        ],
+        [
+          781,
+          465
+        ]
+      ],
+      [
+        [
+          781,
+          465
+        ],
+        [
+          528,
+          465
+        ]
+      ],
+      [
+        [
+          528,
+          465
+        ],
+        [
+          272,
+          465
+        ]
+      ],
+      [
+        [
+          272,
+          465
+        ],
+        [
+          208,
+          465
+        ],
+        [
+          174,
+          431
+        ],
+        [
+          174,
+          315
+        ]
+      ]
+    ],
+    "width": 960,
+    "height": 610
+  },
+  "hourly": {
+    "satiety": -3,
+    "collect": -6,
+    "dismantle": -3,
+    "craft": -4,
+    "sell": -2,
+    "research": -2,
+    "sleep": 5,
+    "eat": 15
+  },
+  "orderRules": {
+    "normalDays": 2,
+    "advancedDays": 3
+  },
+  "unlockRandomXp": 100,
+  "indoor": {
+    "agenda": [
+      [
+        0,
+        "sleep",
+        "sleep",
+        "熟睡中"
+      ],
+      [
+        300,
+        "door",
+        "exit",
+        "出门买早餐"
+      ],
+      [
+        318,
+        "cafe",
+        "buy",
+        "早餐店 · 买早餐"
+      ],
+      [
+        330,
+        "cafe",
+        "eat",
+        "早餐店 · 吃早饭"
+      ],
+      [
+        345,
+        "door",
+        "back",
+        "带螺丝回家取车"
+      ],
+      [
+        360,
+        "road",
+        "village",
+        "巡村拾荒"
+      ],
+      [
+        600,
+        "table",
+        "take-apart",
+        "卸下废电器外壳"
+      ],
+      [
+        660,
+        "table",
+        "salvage",
+        "拆取机械零件"
+      ],
+      [
+        696,
+        "store",
+        "store",
+        "零件分类入库"
+      ],
+      [
+        720,
+        "eat",
+        "eat",
+        "吃午饭"
+      ],
+      [
+        750,
+        "pet",
+        "pat",
+        "摸摸螺丝"
+      ],
+      [
+        780,
+        "table",
+        "draft",
+        "绘制发明草图"
+      ],
+      [
+        840,
+        "table",
+        "invent",
+        "组装发明"
+      ],
+      [
+        960,
+        "sell",
+        "sell",
+        "摆摊售卖"
+      ],
+      [
+        1000,
+        "sell",
+        "stand",
+        "在摊位等客人"
+      ],
+      [
+        1080,
+        "eat",
+        "eat",
+        "吃晚饭"
+      ],
+      [
+        1110,
+        "pet",
+        "boogie",
+        "和螺丝听收音机"
+      ],
+      [
+        1140,
+        "table",
+        "invent",
+        "试做新发明"
+      ],
+      [
+        1260,
+        "table",
+        "draft",
+        "记录今日灵感"
+      ],
+      [
+        1310,
+        "sleep",
+        "sleep",
+        "准备睡觉"
+      ],
+      [
+        1320,
+        "sleep",
+        "sleep",
+        "熟睡中"
+      ]
+    ],
+    "areas": {
+      "door": [
+        456,
+        574
+      ],
+      "sleep": [
+        151,
+        391
+      ],
+      "table": [
+        441,
+        337
+      ],
+      "store": [
+        784,
+        353
+      ],
+      "sell": [
+        778,
+        564
+      ],
+      "pet": [
+        403,
+        511
+      ],
+      "eat": [
+        389,
+        547
+      ]
+    },
+    "frames": {
+      "pup": [
+        32,
+        168,
+        112
+      ],
+      "invent": [
+        48,
+        288,
+        240
+      ],
+      "salvage": [
+        48,
+        288,
+        240
+      ],
+      "sleep": [
+        48,
+        288,
+        240
+      ],
+      "store": [
+        48,
+        288,
+        240
+      ],
+      "sell": [
+        48,
+        288,
+        240
+      ],
+      "pat": [
+        48,
+        288,
+        192
+      ],
+      "boogie": [
+        48,
+        240,
+        160
+      ],
+      "scrap-yard": [
+        84,
+        336,
+        224
+      ],
+      "take-apart": [
+        72,
+        288,
+        192
+      ],
+      "inside": [
+        32,
+        160,
+        180
+      ],
+      "eat": [
+        40,
+        288,
+        240
+      ],
+      "buy": [
+        40,
+        288,
+        240
+      ],
+      "draft": [
+        40,
+        288,
+        240
+      ]
+    },
+    "breakfast": {
+      "price": 5,
+      "time": "05:25"
+    },
+    "companion": {
+      "name": "螺丝",
+      "assistStation": "recycle",
+      "countedInCart": true
+    }
+  }
+}
